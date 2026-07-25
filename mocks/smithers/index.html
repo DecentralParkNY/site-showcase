@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>showed·you — the website you actually want to send</title>
+<style>
+  :root{
+    --ink:#0b0b12;
+    --paper:#f3efe6;
+    --accent:#ff5a3c;
+    --accent2:#3c6bff;
+    --lime:#c8ff4d;
+    --mut:#6f6a5f;
+    font-size:clamp(15px,1.4vw,19px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+  }
+  .frame{
+    width:min(430px,100vw);
+    min-height:100vh;
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(60,107,255,.14), transparent 60%),
+      radial-gradient(120% 60% at 0% 100%, rgba(255,90,60,.16), transparent 55%),
+      var(--paper);
+    padding:22px 22px 40px;
+    position:relative;
+    border-left:1px solid rgba(11,11,18,.06);
+    border-right:1px solid rgba(11,11,18,.06);
+  }
+  .top{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+    margin-bottom:34px;
+  }
+  .brand{
+    display:flex;align-items:baseline;gap:.35rem;
+    font-weight:800;letter-spacing:-.02em;color:var(--ink);
+    text-transform:none;font-size:1rem;
+  }
+  .brand b{color:var(--accent)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,255,77,.3)}
+
+  h1{
+    font-size:2.55rem;line-height:.98;letter-spacing:-.04em;font-weight:800;
+    margin-bottom:18px;
+  }
+  h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:var(--lime);z-index:-1;transform:rotate(-1.2deg)}
+  .sub{color:var(--mut);font-size:1rem;line-height:1.4;max-width:34ch;margin-bottom:30px}
+
+  /* the card being "sent" */
+  .stage{perspective:1200px;margin-bottom:26px}
+  .card{
+    position:relative;border-radius:20px;overflow:hidden;
+    background:#111119;color:#fff;
+    box-shadow:0 24px 50px -18px rgba(11,11,18,.55);
+    transform:rotateX(6deg) rotateZ(-1.5deg);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+    cursor:default;
+  }
+  .card.sent{transform:rotateX(0) rotateZ(0) translateY(-6px);box-shadow:0 34px 60px -20px rgba(60,107,255,.5)}
+  .card .preview{
+    height:172px;
+    background:
+      radial-gradient(90% 120% at 20% 10%, rgba(255,90,60,.9), transparent 55%),
+      radial-gradient(80% 120% at 100% 100%, rgba(60,107,255,.9), transparent 50%),
+      linear-gradient(120deg,#1a1a26,#0c0c14);
+    position:relative;
+  }
+  .card .preview .mock{
+    position:absolute;left:20px;bottom:18px;right:20px;
+  }
+  .card .preview .mock .l{height:10px;border-radius:5px;background:rgba(255,255,255,.85);margin-bottom:8px}
+  .card .preview .mock .l:nth-child(1){width:55%}
+  .card .preview .mock .l:nth-child(2){width:82%;opacity:.5}
+  .card .preview .mock .l:nth-child(3){width:38%;opacity:.35}
+  .card .meta{padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
+  .card .meta .u{font-size:.7rem;color:#8f8fa5;letter-spacing:.02em}
+  .card .meta .u b{color:#fff;display:block;font-size:.9rem;letter-spacing:-.01em}
+  .card .meta .live{font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:var(--lime);display:flex;align-items:center;gap:6px}
+  .card .meta .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* key interaction */
+  .send{
+    width:100%;border:0;border-radius:16px;padding:18px;
+    font-size:1.05rem;font-weight:700;letter-spacing:-.01em;color:#fff;
+    background:linear-gradient(100deg,var(--accent),#ff7a52);
+    box-shadow:0 12px 26px -10px rgba(255,90,60,.7);
+    cursor:pointer;transition:transform .15s, background .3s, box-shadow .3s;
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+  }
+  .send:active{transform:scale(.97)}
+  .send.done{background:linear-gradient(100deg,#1c1c28,#2a2a3d);box-shadow:0 12px 26px -12px rgba(11,11,18,.5)}
+  .send .arrow{transition:transform .4s}
+  .send.done .arrow{transform:translateX(4px) rotate(45deg)}
+  .hint{text-align:center;font-size:.72rem;color:var(--mut);margin-top:14px;letter-spacing:.02em;min-height:1em}
+  .hint b{color:var(--accent2)}
+</style>
+</head>
+<body>
+  <main class="frame">
+    <div class="top">
+      <div class="brand">showed<b>·</b>you</div>
+      <div class="dot" title="live"></div>
+    </div>
+
+    <h1>Just <em>show them</em><br>the website.</h1>
+    <p class="sub">Turn “I'll show you my site sometime” into one tap. A living link that opens like a moment, not a URL.</p>
+
+    <div class="stage">
+      <div class="card" id="card">
+        <div class="preview"><div class="mock"><div class="l"></div><div class="l"></div><div class="l"></div></div></div>
+        <div class="meta">
+          <div class="u">yours · ron.site<b>the thing I made</b></div>
+          <div class="live">live</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="send" id="send">
+      <span class="label">Show them</span>
+      <span class="arrow">→</span>
+    </button>
+    <p class="hint" id="hint">one tap sends a living preview, not a dead link</p>
+  </main>
+
+<script>
+  const btn=document.getElementById('send');
+  const card=document.getElementById('card');
+  const hint=document.getElementById('hint');
+  const label=btn.querySelector('.label');
+  let sent=false;
+  btn.addEventListener('click',()=>{
+    sent=!sent;
+    if(sent){
+      card.classList.add('sent');
+      btn.classList.add('done');
+      label.textContent='Shown';
+      hint.innerHTML='they&rsquo;re looking at it <b>right now</b> &#10022;';
+    }else{
+      card.classList.remove('sent');
+      btn.classList.remove('done');
+      label.textContent='Show them';
+      hint.innerHTML='one tap sends a living preview, not a dead link';
+    }
+  });
+</script>
+</body>
+</html>
